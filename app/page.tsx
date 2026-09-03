@@ -1,215 +1,178 @@
-// app/page.tsx
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
+import { CATEGORIES } from "@/components/categories";
+import PhoneMockup from "@/components/PhoneMockup";
+import FloatingBlobs from "@/components/FloatingBlobs";
+import CategoryMarquee from "@/components/CategoryMarquee";
+
+const FEATURES = [
+  {
+    emoji: "🛍️",
+    title: "One App, Every Category",
+    body: "Food & cakes, gifts, flowers, kids' picks, stationery, beauty essentials and seasonal specials — all from shops near you, in one place.",
+  },
+  {
+    emoji: "🧾",
+    title: "Transparent Pricing",
+    body: "Every order shows a real, itemised breakdown — delivery fee, platform fee and applicable GST — clearly, before you pay.",
+  },
+  {
+    emoji: "🛵",
+    title: "Live Delivery Tracking",
+    body: "Once a rider picks up your order, follow it in real time until it reaches your door.",
+  },
+  {
+    emoji: "💳",
+    title: "Secure Payments",
+    body: "Payments are processed through a licensed, encrypted payment gateway — never handled in the open.",
+  },
+  {
+    emoji: "🎁",
+    title: "Wallet Rewards",
+    body: "Earn wallet credit on multi-item orders and redeem it on what you order next.",
+  },
+  {
+    emoji: "⭐",
+    title: "Verified Shops & Riders",
+    body: "Every shop and delivery partner is verified before they can go live on Shopal.",
+  },
+];
+
+const STEPS = [
+  { n: "01", title: "Browse nearby", body: "See real shops around you, across every category, sorted by distance." },
+  { n: "02", title: "Order & pay securely", body: "Add items from one or more shops, review the full breakdown, and pay safely." },
+  { n: "03", title: "Track it live", body: "Watch your order move from the shop to your door, in real time." },
+];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-red-50 via-white to-pink-100 text-gray-900 overflow-hidden">
-
-      {/* Floating Background */}
-      <div className="fixed inset-0 -z-10 opacity-20">
-        <div className="absolute top-10 left-10 w-72 h-72 bg-red-300 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-10 right-10 w-80 h-80 bg-pink-300 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-orange-200 rounded-full blur-3xl animate-pulse"></div>
-      </div>
-
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl shadow-md px-8 py-5 flex justify-between items-center">
-        <h1 className="text-3xl font-extrabold text-red-600 animate-pulse cursor-pointer">
-          Shopal 🎂
-        </h1>
-
-        <div className="flex flex-wrap gap-4 text-sm md:text-base font-semibold">
-          <a href="/" className="hover:text-red-500 hover:scale-110 transition">Home</a>
-          <a href="/customer" className="hover:text-red-500 hover:scale-110 transition">Customer</a>
-          <a href="/shopkeeper" className="hover:text-red-500 hover:scale-110 transition">Shopkeeper</a>
-          <a href="/about" className="hover:text-red-500 hover:scale-110 transition">About</a>
-          <a href="/terms" className="hover:text-red-500 hover:scale-110 transition">Terms</a>
-          <a href="/policy" className="hover:text-red-500 hover:scale-110 transition">Policy</a>
-          <a href="/contact" className="hover:text-red-500 hover:scale-110 transition">Contact</a>
-        </div>
-      </nav>
+    <main className="min-h-screen text-gray-900 overflow-x-hidden">
+      <FloatingBlobs />
+      <Navbar />
 
       {/* HERO */}
-      <section className="grid md:grid-cols-2 gap-10 items-center px-8 md:px-16 py-24">
+      <section className="grid md:grid-cols-2 gap-14 items-center px-6 sm:px-10 md:px-16 py-16 md:py-24 max-w-7xl mx-auto">
+        <Reveal>
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#AD1457]/10 text-[#AD1457] text-xs font-bold tracking-wide uppercase">
+            Food • Gifts • Flowers • Kids • Stationery • Beauty • Seasonal
+          </span>
 
-        {/* Left */}
-        <div>
-          <h2 className="text-6xl md:text-7xl font-black text-red-600 leading-tight animate-bounce">
-            Cake Delivery
+          <h2 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] tracking-tight">
+            Your neighbourhood,
             <br />
-            Reimagined 🎂
+            <span className="text-[#AD1457]">delivered.</span>
           </h2>
 
-          <p className="mt-8 text-xl text-gray-700 leading-8 max-w-2xl">
-            Shopal is India’s premium local cake marketplace connecting customers
-            with trusted bakeries for fresh cakes, birthday surprises,
-            anniversary cakes and celebration products.
+          <p className="mt-7 text-lg sm:text-xl text-gray-600 leading-8 max-w-xl">
+            Shopal connects you with trusted local shops for cakes &amp; food, gifts, flowers, kids&apos; picks,
+            stationery, beauty essentials and seasonal specials — ordered in minutes, tracked live to your door.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-5">
-
+          <div className="mt-10 flex flex-wrap gap-4">
             <a
               href="https://play.google.com/store/apps/details?id=com.shopal.customer"
               target="_blank"
-              className="bg-red-600 text-white px-8 py-4 rounded-2xl shadow-xl hover:scale-110 hover:-translate-y-1 transition"
+              rel="noreferrer"
+              className="bg-[#AD1457] text-white px-8 py-4 rounded-2xl shadow-xl shadow-[#AD1457]/25 font-semibold hover:scale-105 hover:-translate-y-0.5 transition-transform"
             >
-              👤 Customer App
+              📲 Download the App
             </a>
-
-            <a
-              href="https://play.google.com/store/apps/details?id=com.shopal.shopkeeper"
-              target="_blank"
-              className="border-2 border-red-600 text-red-600 px-8 py-4 rounded-2xl hover:bg-red-50 hover:scale-110 transition"
+            <Link
+              href="/shopkeeper"
+              className="border-2 border-[#AD1457] text-[#AD1457] px-8 py-4 rounded-2xl font-semibold hover:bg-[#AD1457]/5 hover:scale-105 transition-transform"
             >
-              🏪 Shopkeeper App
-            </a>
-
+              🏪 List Your Shop
+            </Link>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-4 mt-12">
-            <div className="bg-white p-5 rounded-2xl shadow-xl text-center">
-              <h3 className="text-3xl font-bold text-red-600">10K+</h3>
-              <p className="text-sm text-gray-500">Orders</p>
-            </div>
-
-            <div className="bg-white p-5 rounded-2xl shadow-xl text-center">
-              <h3 className="text-3xl font-bold text-red-600">500+</h3>
-              <p className="text-sm text-gray-500">Shops</p>
-            </div>
-
-            <div className="bg-white p-5 rounded-2xl shadow-xl text-center">
-              <h3 className="text-3xl font-bold text-red-600">24x7</h3>
-              <p className="text-sm text-gray-500">Support</p>
-            </div>
+          <div className="mt-12 flex flex-wrap gap-3">
+            {["Multi-Category", "Real-Time Tracking", "GST-Compliant Billing", "Verified Shops"].map((b) => (
+              <span key={b} className="text-xs font-semibold px-3.5 py-2 rounded-full bg-white shadow-sm border border-pink-100 text-gray-700">
+                {b}
+              </span>
+            ))}
           </div>
+        </Reveal>
 
-        </div>
-
-        {/* Right Image */}
-        <div className="relative">
-          <img
-            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587"
-            className="rounded-3xl shadow-2xl w-full hover:scale-105 transition duration-500"
-          />
-
-          <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl animate-pulse">
-            🎂 Fresh Cakes Daily
-          </div>
-
-          <div className="absolute top-5 -right-5 bg-red-600 text-white p-4 rounded-2xl shadow-xl animate-bounce">
-            🚚 Fast Delivery
-          </div>
-        </div>
-
+        <Reveal delay={0.15}>
+          <PhoneMockup />
+        </Reveal>
       </section>
 
-      {/* Video Section */}
-      <section className="px-8 md:px-16 pb-24">
-        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
-          <div className="p-8 text-center">
-            <h3 className="text-5xl font-bold text-red-600">
-              Watch Shopal In Action 🎥
-            </h3>
+      {/* CATEGORY MARQUEE */}
+      <CategoryMarquee />
 
-            <p className="mt-4 text-gray-600 text-lg">
-              Experience modern cake ordering platform.
-            </p>
-          </div>
+      {/* HOW IT WORKS */}
+      <section className="px-6 sm:px-10 md:px-16 py-24 max-w-6xl mx-auto">
+        <Reveal className="text-center max-w-2xl mx-auto">
+          <h3 className="text-4xl sm:text-5xl font-black">How Shopal works</h3>
+          <p className="mt-4 text-gray-600 text-lg">Three steps, from browsing to your doorstep.</p>
+        </Reveal>
 
-          <video
-            autoPlay
-            muted
-            loop
-            controls
-            className="w-full"
-          >
-            <source
-              src="https://www.w3schools.com/html/mov_bbb.mp4"
-              type="video/mp4"
-            />
-          </video>
+        <div className="grid md:grid-cols-3 gap-8 mt-16">
+          {STEPS.map((s, i) => (
+            <Reveal key={s.n} delay={i * 0.12}>
+              <div className="bg-white rounded-3xl shadow-lg shadow-pink-100 p-8 h-full hover:-translate-y-2 transition-transform">
+                <span className="text-5xl font-black text-[#AD1457]/15">{s.n}</span>
+                <h4 className="mt-3 text-2xl font-bold">{s.title}</h4>
+                <p className="mt-3 text-gray-600 leading-7">{s.body}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* Features */}
-      <section className="px-8 md:px-16 pb-24 grid md:grid-cols-3 gap-8">
+      {/* FEATURES */}
+      <section className="px-6 sm:px-10 md:px-16 pb-24 max-w-6xl mx-auto">
+        <Reveal className="text-center max-w-2xl mx-auto">
+          <h3 className="text-4xl sm:text-5xl font-black">Built to be trusted</h3>
+          <p className="mt-4 text-gray-600 text-lg">Not just fast — honest, transparent and secure.</p>
+        </Reveal>
 
-        <div className="bg-white p-8 rounded-3xl shadow-xl hover:-translate-y-3 transition">
-          <img
-            src="https://images.unsplash.com/photo-1559620192-032c4bc4674e"
-            className="rounded-2xl h-52 w-full object-cover"
-          />
-          <h3 className="text-2xl font-bold mt-5">🎂 Fresh Cakes</h3>
-          <p className="mt-3 text-gray-600">
-            Premium cakes from verified nearby bakeries.
-          </p>
-        </div>
-
-        <div className="bg-white p-8 rounded-3xl shadow-xl hover:-translate-y-3 transition">
-          <img
-            src="https://images.unsplash.com/photo-1607082349566-187342175e2f"
-            className="rounded-2xl h-52 w-full object-cover"
-          />
-          <h3 className="text-2xl font-bold mt-5">🚚 Fast Delivery</h3>
-          <p className="mt-3 text-gray-600">
-            Same-day delivery for urgent celebrations.
-          </p>
-        </div>
-
-        <div className="bg-white p-8 rounded-3xl shadow-xl hover:-translate-y-3 transition">
-          <img
-            src="https://images.unsplash.com/photo-1556740749-887f6717d7e4"
-            className="rounded-2xl h-52 w-full object-cover"
-          />
-          <h3 className="text-2xl font-bold mt-5">🏪 Grow Business</h3>
-          <p className="mt-3 text-gray-600">
-            Local shops receive more visibility & orders.
-          </p>
-        </div>
-
-      </section>
-
-      {/* Why Trust */}
-      <section className="bg-red-600 text-white py-24 px-8">
-        <h3 className="text-5xl font-bold text-center animate-pulse">
-          Why Trust Shopal?
-        </h3>
-
-        <div className="grid md:grid-cols-3 gap-8 mt-14 max-w-6xl mx-auto">
-
-          <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl hover:scale-105 transition">
-            <h4 className="text-2xl font-bold">🏅 Verified Shops</h4>
-            <p className="mt-3">Trusted bakeries with real presence.</p>
-          </div>
-
-          <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl hover:scale-105 transition">
-            <h4 className="text-2xl font-bold">🔐 Safe Experience</h4>
-            <p className="mt-3">Smooth & secure ordering flow.</p>
-          </div>
-
-          <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl hover:scale-105 transition">
-            <h4 className="text-2xl font-bold">❤️ Celebration Ready</h4>
-            <p className="mt-3">Birthdays & surprises made easy.</p>
-          </div>
-
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+          {FEATURES.map((f, i) => (
+            <Reveal key={f.title} delay={(i % 3) * 0.1}>
+              <div className="bg-white p-7 rounded-3xl shadow-md shadow-pink-100/60 border border-pink-50 h-full hover:-translate-y-1.5 hover:shadow-xl transition-all">
+                <span className="text-4xl">{f.emoji}</span>
+                <h4 className="mt-4 text-xl font-bold">{f.title}</h4>
+                <p className="mt-2.5 text-gray-600 leading-7 text-sm">{f.body}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white text-center py-12">
-        <h4 className="text-3xl font-bold">Shopal.in</h4>
+      {/* THE ECOSYSTEM */}
+      <section className="bg-gradient-to-br from-[#AD1457] to-[#D81B60] text-white py-24 px-6 sm:px-10 md:px-16">
+        <Reveal className="text-center max-w-2xl mx-auto">
+          <h3 className="text-4xl sm:text-5xl font-black">Three apps, one ecosystem</h3>
+          <p className="mt-4 text-white/80 text-lg">Whichever side of Shopal you&apos;re on, there&apos;s an app for you.</p>
+        </Reveal>
 
-        <div className="flex justify-center flex-wrap gap-5 mt-6 text-gray-300">
-          <a href="/about" className="hover:text-white">About</a>
-          <a href="/terms" className="hover:text-white">Terms</a>
-          <a href="/policy" className="hover:text-white">Policy</a>
-          <a href="/contact" className="hover:text-white">Contact</a>
+        <div className="grid md:grid-cols-3 gap-8 mt-16 max-w-6xl mx-auto">
+          {[
+            { emoji: "👤", title: "Customer", body: "Order from every category, track it live, pay securely.", href: "/customer", cta: "For customers →" },
+            { emoji: "🏪", title: "Shopkeeper", body: "List your products, manage orders, grow with ads & offers.", href: "/shopkeeper", cta: "For shop owners →" },
+            { emoji: "🛵", title: "Delivery Partner", body: "Get fair, nearby delivery requests and earn on your schedule.", href: "/delivery-partner", cta: "For riders →" },
+          ].map((c, i) => (
+            <Reveal key={c.title} delay={i * 0.12}>
+              <Link
+                href={c.href}
+                className="block bg-white text-gray-900 rounded-3xl shadow-2xl p-8 h-full hover:-translate-y-2 hover:scale-[1.02] transition-transform"
+              >
+                <span className="text-5xl">{c.emoji}</span>
+                <h4 className="mt-4 text-2xl font-bold">{c.title}</h4>
+                <p className="mt-3 text-gray-600 leading-7">{c.body}</p>
+                <span className="mt-5 inline-block text-[#AD1457] font-semibold">{c.cta}</span>
+              </Link>
+            </Reveal>
+          ))}
         </div>
+      </section>
 
-        <p className="mt-6">📧 shopal.admin@shopal.in</p>
-        <p className="mt-3 text-gray-500">© 2026 Shopal. All Rights Reserved.</p>
-      </footer>
-
+      <Footer />
     </main>
   );
 }

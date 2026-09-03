@@ -1,127 +1,108 @@
-// app/customer/page.tsx
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
+import FloatingBlobs from "@/components/FloatingBlobs";
+import CategoryMarquee from "@/components/CategoryMarquee";
 
 export default function CustomerPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-red-50 text-gray-900">
-
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-md px-8 py-5 flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-red-600 animate-pulse">
-          Shopal 🎂
-        </h1>
-
-        <div className="flex gap-4 font-semibold text-sm md:text-base">
-          <a href="/" className="hover:text-red-500 transition">Home</a>
-          <a href="/about" className="hover:text-red-500 transition">About</a>
-          <a href="/terms" className="hover:text-red-500 transition">Terms</a>
-          <a href="/policy" className="hover:text-red-500 transition">Policy</a>
-          <a href="/contact" className="hover:text-red-500 transition">Contact</a>
-        </div>
-      </nav>
+    <main className="min-h-screen text-gray-900 overflow-x-hidden">
+      <FloatingBlobs />
+      <Navbar />
 
       {/* Hero */}
-      <section className="text-center px-6 py-20">
-        <h2 className="text-6xl md:text-7xl font-bold text-red-600 animate-bounce">
-          Customer App 👤
-        </h2>
-
-        <p className="mt-6 text-xl text-gray-700 max-w-3xl mx-auto leading-8">
-          Browse nearby cake shops, order fresh cakes, birthday specials,
-          anniversary cakes and celebration items instantly with Shopal.
-        </p>
-
-        <div className="mt-10">
-          <a
-            href="https://play.google.com/store/apps/details?id=com.shopal.customer"
-            target="_blank"
-            className="bg-red-600 text-white px-8 py-4 rounded-2xl text-lg shadow-xl hover:scale-110 transition duration-300"
-          >
-            Download Customer App
-          </a>
-        </div>
-      </section>
-
-      {/* Safety Section */}
-      <section className="max-w-6xl mx-auto px-6 pb-20 grid md:grid-cols-2 gap-8">
-
-        <div className="bg-white rounded-3xl shadow-xl p-8 hover:-translate-y-2 transition">
-          <h3 className="text-3xl font-bold text-blue-700 mb-5">
-            ⭐ Your Safety Matters
-          </h3>
-
-          <p className="text-gray-700 leading-8">
-            All partner cake shops are FSSAI-certified 🏅 and verified before listing.
-            Your personal data is securely protected 🔐.
-            Trusted payment systems help provide a safe experience.
+      <section className="text-center px-6 py-20 max-w-4xl mx-auto">
+        <Reveal>
+          <h2 className="text-5xl sm:text-6xl md:text-7xl font-black">Customer App 👤</h2>
+          <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto leading-8">
+            Browse nearby shops for food &amp; cakes, gifts, flowers, kids&apos; picks, stationery,
+            beauty essentials and seasonal specials — order in a few taps, tracked live.
           </p>
-        </div>
-
-        <div className="bg-white rounded-3xl shadow-xl p-8 hover:-translate-y-2 transition">
-          <h3 className="text-3xl font-bold text-purple-700 mb-5">
-            🎂 Smart Cake Ordering
-          </h3>
-
-          <p className="text-gray-700 leading-8">
-            Find cakes near your location, compare shops, order birthday cakes,
-            anniversary cakes, custom cakes and celebration products instantly.
-          </p>
-        </div>
-
-      </section>
-
-      {/* Important Note */}
-      <section className="bg-red-600 text-white py-20 px-6">
-        <div className="max-w-5xl mx-auto">
-
-          <h3 className="text-5xl font-bold text-center mb-10 animate-pulse">
-            📌 Important Notice
-          </h3>
-
-          <div className="bg-white text-gray-900 rounded-3xl shadow-2xl p-8 leading-8">
-
-            <p>
-              Shopal is a digital platform that connects customers with local cake shops 🏪.
-              We do NOT bake or directly handle cakes ourselves 🎂.
-            </p>
-
-            <p className="mt-5">
-              Before placing an order, always review shop details and choose a trusted local bakery 🏘️.
-            </p>
-
-            <p className="mt-5 text-red-600 font-semibold">
-              If issues occur such as food quality concerns 🤢, delivery disputes 🚚
-              or inappropriate behavior, responsibility lies with the respective shop.
-            </p>
-
-            <p className="mt-5 text-blue-700 font-semibold">
-              However, your safety matters to us ❤️.
-              Reported issues may lead to warnings ⚠️ or removal from our platform ❌.
-            </p>
-
-            <p className="mt-5 text-gray-700">
-              Shopal has no direct connection with cake preparation or delivery.
-              We are not responsible for food damage, poisoning or disputes caused by shops.
-            </p>
-
+          <div className="mt-10">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.shopal.customer"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block bg-[#AD1457] text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-xl hover:scale-105 transition-transform"
+            >
+              📲 Download Customer App
+            </a>
           </div>
+        </Reveal>
+      </section>
+
+      <CategoryMarquee />
+
+      {/* Feature grid */}
+      <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-8">
+        {[
+          {
+            title: "🛍️ Everything Nearby",
+            body: "Discover shops near you across every category — not just cakes — and order from more than one shop at once.",
+            color: "text-purple-700",
+          },
+          {
+            title: "🧾 Clear, Honest Billing",
+            body: "Every order shows item price, delivery fee, platform fee and applicable GST as separate, itemised lines — never a hidden markup.",
+            color: "text-blue-700",
+          },
+          {
+            title: "🛵 Live Tracking",
+            body: "Once a shop confirms and a rider picks up your order, track its journey in real time until it reaches you.",
+            color: "text-orange-700",
+          },
+          {
+            title: "🎁 Wallet Rewards",
+            body: "Multi-item orders earn wallet credit automatically — redeem it on a future order before it expires.",
+            color: "text-pink-700",
+          },
+        ].map((f) => (
+          <Reveal key={f.title}>
+            <div className="bg-white rounded-3xl shadow-lg shadow-pink-100 p-8 h-full hover:-translate-y-2 transition-transform">
+              <h3 className={`text-2xl font-bold ${f.color}`}>{f.title}</h3>
+              <p className="mt-4 text-gray-700 leading-8">{f.body}</p>
+            </div>
+          </Reveal>
+        ))}
+      </section>
+
+      {/* Safety */}
+      <section className="bg-gradient-to-br from-[#AD1457] to-[#D81B60] text-white py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <Reveal>
+            <h3 className="text-4xl sm:text-5xl font-black text-center">Your Safety Matters</h3>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="bg-white text-gray-900 rounded-3xl shadow-2xl p-8 sm:p-10 mt-12 leading-8 space-y-4">
+              <p>
+                🏅 Every food shop on Shopal is required to hold a valid <b>FSSAI</b> registration or licence
+                before it can go live.
+              </p>
+              <p>
+                💳 Payments are handled through a licensed, encrypted payment gateway — Shopal never sees or
+                stores your card/UPI details.
+              </p>
+              <p>
+                🔐 Your personal data is protected and never shared without consent.
+              </p>
+              <p className="text-[#AD1457] font-semibold">
+                Shopal is a marketplace that connects you with independent shops and delivery partners — it
+                does not itself prepare, stock or manufacture any product listed. Product quality, freshness
+                and accuracy of an order is the responsibility of the shop that fulfilled it.
+              </p>
+              <p className="text-gray-600 text-sm">
+                Reported issues are reviewed, and may lead to a warning or removal of a shop or delivery
+                partner from the platform. See our{" "}
+                <a href="/terms" className="underline hover:text-[#AD1457]">Terms</a> and{" "}
+                <a href="/policy" className="underline hover:text-[#AD1457]">Privacy Policy</a> for full details.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white text-center py-12">
-        <h4 className="text-3xl font-bold">Shopal.in</h4>
-
-        <div className="flex justify-center flex-wrap gap-5 mt-6 text-gray-300">
-          <a href="/" className="hover:text-white">Home</a>
-          <a href="/terms" className="hover:text-white">Terms</a>
-          <a href="/policy" className="hover:text-white">Policy</a>
-          <a href="/contact" className="hover:text-white">Contact</a>
-        </div>
-
-        <p className="mt-6">📧 shopal.admin@shopal.in</p>
-        <p className="mt-3 text-gray-500">© 2026 Shopal. All Rights Reserved.</p>
-      </footer>
-
+      <Footer />
     </main>
   );
 }

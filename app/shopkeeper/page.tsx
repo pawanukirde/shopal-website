@@ -1,178 +1,169 @@
-// app/shopkeeper/page.tsx
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
+import FloatingBlobs from "@/components/FloatingBlobs";
 
 export default function ShopkeeperPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-red-50 via-white to-orange-50 text-gray-900">
-
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-md px-8 py-5 flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-red-600 animate-pulse">
-          Shopal 🏪
-        </h1>
-
-        <div className="flex gap-4 text-sm md:text-base font-semibold">
-          <a href="/" className="hover:text-red-500 transition">Home</a>
-          <a href="/terms" className="hover:text-red-500 transition">Terms</a>
-          <a href="/policy" className="hover:text-red-500 transition">Policy</a>
-          <a href="/contact" className="hover:text-red-500 transition">Contact</a>
-        </div>
-      </nav>
+    <main className="min-h-screen text-gray-900 overflow-x-hidden">
+      <FloatingBlobs />
+      <Navbar />
 
       {/* Hero */}
-      <section className="text-center px-6 py-20">
-        <h1 className="text-6xl md:text-7xl font-bold text-red-600 animate-bounce">
-          Shopkeeper App 🏪
-        </h1>
-
-        <p className="mt-6 text-xl text-gray-700 max-w-4xl mx-auto leading-8">
-          Manage your cake shop, receive nearby customer orders,
-          upload cakes, grow business and build trust with Shopal.
-        </p>
-
-        <div className="mt-10">
-          <a
-            href="https://play.google.com/store/apps/details?id=com.shopal.shopkeeper"
-            target="_blank"
-            className="bg-red-600 text-white px-8 py-4 rounded-2xl shadow-xl hover:scale-110 transition duration-300"
-          >
-            Download Shopkeeper App
-          </a>
-        </div>
+      <section className="text-center px-6 py-20 max-w-4xl mx-auto">
+        <Reveal>
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-black">Shopkeeper App 🏪</h1>
+          <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto leading-8">
+            List your shop — any category, not just cakes — receive nearby orders, and grow your business
+            with Shopal.
+          </p>
+          <div className="mt-10">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.shopal.shopkeeper"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block bg-[#AD1457] text-white px-8 py-4 rounded-2xl text-lg font-semibold shadow-xl hover:scale-105 transition-transform"
+            >
+              📲 Download Shopkeeper App
+            </a>
+          </div>
+        </Reveal>
       </section>
 
       {/* Features */}
-      <section className="grid md:grid-cols-3 gap-8 px-8 pb-20">
-
-        <div className="bg-white p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition">
-          <h3 className="text-2xl font-bold">🎂 Upload Products</h3>
-          <p className="mt-3 text-gray-600">
-            Add cakes, candles, balloons and celebration items easily.
-          </p>
-        </div>
-
-        <div className="bg-white p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition">
-          <h3 className="text-2xl font-bold">📦 Manage Orders</h3>
-          <p className="mt-3 text-gray-600">
-            Receive customer orders and manage availability live.
-          </p>
-        </div>
-
-        <div className="bg-white p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition">
-          <h3 className="text-2xl font-bold">📈 Grow Sales</h3>
-          <p className="mt-3 text-gray-600">
-            Gain reviews, visibility and increase local sales.
-          </p>
-        </div>
-
+      <section className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 px-6 sm:px-10 md:px-16 pb-20 max-w-6xl mx-auto">
+        {[
+          { title: "🛍️ List Any Category", body: "Cakes & food, gifts, flowers, kids' items, stationery, beauty essentials or seasonal specials — list what you sell." },
+          { title: "📦 Manage Orders Live", body: "Receive orders in real time, mark items available, and confirm or reject before a customer pays." },
+          { title: "📈 Grow With Ads", body: "Boost visibility with in-app ads and offer posts, and build trust through customer reviews." },
+        ].map((f, i) => (
+          <Reveal key={f.title} delay={i * 0.08}>
+            <div className="bg-white p-7 rounded-3xl shadow-lg shadow-pink-100 h-full hover:-translate-y-2 transition-transform">
+              <h3 className="text-xl font-bold">{f.title}</h3>
+              <p className="mt-3 text-gray-600 leading-7">{f.body}</p>
+            </div>
+          </Reveal>
+        ))}
       </section>
 
       {/* Terms Section */}
-      <section className="bg-purple-600 text-white py-20 px-6">
+      <section className="bg-gradient-to-br from-purple-600 to-[#AD1457] text-white py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center animate-pulse">
-            📜 Shopkeeper Terms
-          </h2>
+          <Reveal>
+            <h2 className="text-4xl sm:text-5xl font-black text-center">Shopkeeper Basics</h2>
+          </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-8 mt-12">
-
-            <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-purple-700">🎂 Product Listing</h3>
-              <p className="mt-4 leading-8">
-                Upload clear genuine cake photos only.
-                Fake or copied images are prohibited.
-                Turn OFF unavailable items immediately.
-              </p>
-            </div>
-
-            <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-green-700">🏅 FSSAI Required</h3>
-              <p className="mt-4 leading-8">
-                Valid FSSAI certificate is mandatory.
-                Expired license may lead to blocking or removal.
-              </p>
-            </div>
-
-            <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-orange-700">🚚 Delivery Rules</h3>
-              <p className="mt-4 leading-8">
-                Deliver fresh, safe and exact ordered cakes.
-                Behave politely with customers.
-              </p>
-            </div>
-
-            <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-blue-700">⭐ Reviews</h3>
-              <p className="mt-4 leading-8">
-                Encourage customer reviews.
-                Positive ratings improve ranking and visibility.
-              </p>
-            </div>
-
+          <div className="grid md:grid-cols-2 gap-8 mt-14">
+            <Reveal>
+              <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl h-full">
+                <h3 className="text-2xl font-bold text-purple-700">📸 Product Listing</h3>
+                <p className="mt-4 leading-8">
+                  Upload clear, genuine photos of your own products. Fake or copied images aren&apos;t
+                  allowed. Mark an item unavailable the moment you&apos;re out of stock.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              {/* 🔧 founder: FSSAI is a FOOD safety licence -- was shown as a
+                  blanket requirement for every shopkeeper; now scoped to food
+                  shops only, matching how the app itself applies it. */}
+              <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl h-full">
+                <h3 className="text-2xl font-bold text-green-700">🏅 FSSAI (Food Shops)</h3>
+                <p className="mt-4 leading-8">
+                  If you sell food or bakery items, a valid FSSAI registration or licence is mandatory
+                  before you can go live. Non-food shops don&apos;t need one to list on Shopal.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl h-full">
+                <h3 className="text-2xl font-bold text-orange-700">🚚 Delivery</h3>
+                <p className="mt-4 leading-8">
+                  Once you confirm an order, a Shopal delivery partner picks it up and delivers it — hand
+                  over exactly what was ordered, packed and ready on time.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="bg-white text-gray-900 p-8 rounded-3xl shadow-xl h-full">
+                <h3 className="text-2xl font-bold text-blue-700">⭐ Reviews</h3>
+                <p className="mt-4 leading-8">
+                  Good service earns genuine customer reviews — ratings directly improve how often you&apos;re
+                  shown to nearby customers.
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Policy Section */}
-      <section className="py-20 px-6 bg-gradient-to-b from-white to-red-50">
+      {/* Payments Section -- corrected */}
+      <section className="py-20 px-6 max-w-6xl mx-auto">
+        <Reveal>
+          <h2 className="text-4xl sm:text-5xl font-black text-center text-[#AD1457]">Payments &amp; Payouts</h2>
+        </Reveal>
+
+        <div className="grid md:grid-cols-2 gap-8 mt-14">
+          <Reveal>
+            {/* 🔧 founder: old copy said "Collect payments directly via
+                UPI/QR/cash, Shopal is not responsible for failed
+                transactions" -- factually wrong for years now. Customer
+                payment actually goes through Shopal's own payment gateway,
+                not shop-collected cash/UPI. */}
+            <div className="bg-white p-8 rounded-3xl shadow-lg shadow-pink-100 h-full">
+              <h3 className="text-2xl font-bold text-[#AD1457]">💳 How Payment Works</h3>
+              <p className="mt-4 leading-8 text-gray-700">
+                Customers pay online through Shopal&apos;s secure payment gateway at checkout — you don&apos;t
+                collect cash or UPI directly on the order. Your share, minus Shopal&apos;s commission, is
+                settled to you.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="bg-white p-8 rounded-3xl shadow-lg shadow-pink-100 h-full">
+              <h3 className="text-2xl font-bold text-gray-900">🧾 GST, Simplified</h3>
+              <p className="mt-4 leading-8 text-gray-700">
+                For food orders, Shopal handles the applicable GST directly as the platform. For other
+                categories, your own pricing and GST registration apply as usual — Shopal just collects the
+                small marketplace tax (TCS) the law requires.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Platform Role */}
+      <section className="py-20 px-6 bg-white/60">
         <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <h2 className="text-4xl sm:text-5xl font-black text-center">Platform Role</h2>
+          </Reveal>
 
-          <h2 className="text-5xl font-bold text-center text-red-600">
-            🔐 Shopkeeper Policy
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-8 mt-12">
-
-            <div className="bg-white p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-red-600">📌 Platform Role</h3>
-              <p className="mt-4 leading-8 text-gray-700">
-                Shopal connects local customers and shops only.
-                Shopal does not handle preparation or delivery.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-green-700">💳 Payments</h3>
-              <p className="mt-4 leading-8 text-gray-700">
-                Collect payments directly via UPI / QR / cash.
-                Shopal is not responsible for failed transactions.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-orange-700">🎂 Quality Liability</h3>
-              <p className="mt-4 leading-8 text-gray-700">
-                Stale or poor-quality cakes are prohibited.
-                Legal responsibility remains with shop owner.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl shadow-xl">
-              <h3 className="text-2xl font-bold text-blue-700">⚠️ Final Note</h3>
-              <p className="mt-4 leading-8 text-gray-700">
-                By using Shopal, you agree to follow all platform rules,
-                laws and responsibilities.
-              </p>
-            </div>
-
+          <div className="grid md:grid-cols-2 gap-8 mt-14">
+            <Reveal>
+              <div className="bg-white p-8 rounded-3xl shadow-lg shadow-pink-100 h-full">
+                <h3 className="text-2xl font-bold text-[#AD1457]">📌 What We Do</h3>
+                <p className="mt-4 leading-8 text-gray-700">
+                  Shopal connects you with nearby customers and arranges delivery through our own riders.
+                  We don&apos;t prepare, stock or pack your products for you.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="bg-white p-8 rounded-3xl shadow-lg shadow-pink-100 h-full">
+                <h3 className="text-2xl font-bold text-orange-700">⚠️ Quality &amp; Responsibility</h3>
+                <p className="mt-4 leading-8 text-gray-700">
+                  Product quality, freshness and accuracy remain your responsibility as the seller. By
+                  listing on Shopal, you agree to our full{" "}
+                  <a href="/terms" className="underline hover:text-[#AD1457]">Terms &amp; Conditions</a>.
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-black text-white text-center py-12">
-        <h4 className="text-3xl font-bold">Shopal.in</h4>
-
-        <div className="flex justify-center gap-5 flex-wrap mt-6 text-gray-300">
-          <a href="/" className="hover:text-white">Home</a>
-          <a href="/terms" className="hover:text-white">Terms</a>
-          <a href="/policy" className="hover:text-white">Policy</a>
-          <a href="/contact" className="hover:text-white">Contact</a>
-        </div>
-
-        <p className="mt-6">📧 shopal.admin@shopal.in</p>
-        <p className="mt-3 text-gray-500">© 2026 Shopal. All Rights Reserved.</p>
-      </footer>
-
+      <Footer />
     </main>
   );
 }
