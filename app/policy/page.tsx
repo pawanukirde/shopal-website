@@ -74,6 +74,10 @@ export default function PolicyPage() {
             permission and search for your address instead.
           </p>
           <p>
+            <strong>Problem reports:</strong> when you report a problem with an order, a picture of that order screen and,
+            if you have allowed location, your location at that moment are attached to the report.
+          </p>
+          <p>
             The customer app does not read your contacts, SMS, call logs or microphone, sees only the photos you pick,
             and does not use the advertising ID.
           </p>
